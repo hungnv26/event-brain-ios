@@ -3,9 +3,10 @@ import Foundation
 /// Thin client over the EventBrain FastAPI server (running on the Mac,
 /// reached over Tailscale). Base URL is user-configurable in Settings.
 struct APIClient {
-    /// Change this to your own server, or just set it in the Settings tab —
-    /// the default is a Tailscale address, reachable only inside its tailnet.
-    static let defaultBaseURL = "http://100.88.76.51:8095"
+    /// Set your server in the Settings tab on first launch. This placeholder
+    /// is intentionally not a real address — use your Mac's Tailscale IP
+    /// (`tailscale ip -4`) or LAN address, e.g. http://100.x.y.z:8095
+    static let defaultBaseURL = "http://your-server:8095"
 
     static var baseURL: String {
         UserDefaults.standard.string(forKey: "serverURL") ?? defaultBaseURL

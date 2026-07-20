@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @AppStorage("serverURL") private var serverURL = "http://100.88.76.51:8095"
+    @AppStorage("serverURL") private var serverURL = "http://your-server:8095"
     @State private var status: String?
     @State private var checking = false
 
@@ -9,7 +9,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section("Server") {
-                    TextField("http://100.88.76.51:8095", text: $serverURL)
+                    TextField("http://100.x.y.z:8095", text: $serverURL)
                         .keyboardType(.URL)
                         .autocapitalization(.none)
                         .autocorrectionDisabled()

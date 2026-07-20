@@ -1,0 +1,53 @@
+import Foundation
+
+/// Thin client over the EventBrain FastAPI server (running on the Mac,
+/// reached over Tailscale). Base URL is user-configurable in Settings.
+struct APIClient {
+    /// Change this to your own server, or just set it in the Settings tab —
+    /// the default is a Tailscale address, reachable only inside its tailnet.
+    static let defaultBaseURL = "http://100.88.76.51:8095"
+
+    static var baseURL: String {
+        UserDefaults.standard.string(forKey: "serverURL") ?? defaultBaseURL
+    }
+
+    static func get<T: Decodable>(_ path: String,
+                                  _ query: [String: String] = [:],
+                                  timeout: TimeInterval = 30) async throws -> T {
+        guard var comps = URLComponents(string: baseURL + path) else {
+            throw URLError(.badURL)
+        }
+        if !query.isEmpty {
+            comps.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
+        }
+        guard let url = comps.url else { throw URLError(.badURL) }
+        var req = URLRequest(url: url)
+        req.timeoutInterval = timeout
+        let (data, _) = try await URLSession.shared.data(for: req)
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    static func events() async throws -> [EventInfo] {
+        try await get("/api/events")
+    }
+
+    static func schedule(day: String, event: String) async throws -> ScheduleResponse {
+        try await get("/api/schedule", ["day": day, "event": event])
+    }
+
+    static func diff(slug: String, event: String) async throws -> DiffResponse {
+        try await get("/api/diff", ["slug": slug, "event": event], timeout: 60)
+    }
+
+    static func ask(_ question: String, event: String?) async throws -> AskResponse {
+        var q = ["q": question]
+        if let event { q["event"] = event }
+        return try await get("/ask", q, timeout: 90)
+    }
+
+    static func healthy() async -> Bool {
+        struct Health: Decodable { let ok: Bool }
+        let h: Health? = try? await get("/health", timeout: 5)
+        return h?.ok ?? false
+    }
+}

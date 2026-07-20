@@ -1,6 +1,6 @@
 import Foundation
 
-/// Thin client over the EventBrain FastAPI server (running on the Mac,
+/// Thin client over the Startline AI server (running on the Mac,
 /// reached over Tailscale). Base URL is user-configurable in Settings.
 struct APIClient {
     /// Set your server in the Settings tab on first launch. This placeholder

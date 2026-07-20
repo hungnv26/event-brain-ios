@@ -1,24 +1,24 @@
-name: EventBrain
+name: Startline
 options:
   bundleIdPrefix: com.hung
   deploymentTarget:
     iOS: "17.0"
 targets:
-  EventBrain:
+  Startline:
     type: application
     platform: iOS
-    sources: [EventBrain]
+    sources: [Startline]
     info:
-      path: EventBrain/Info.plist
+      path: Startline/Info.plist
       properties:
-        CFBundleDisplayName: EventBrain
+        CFBundleDisplayName: Startline AI
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true   # private tailnet HTTP, no public exposure
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hung.eventbrain
+        PRODUCT_BUNDLE_IDENTIFIER: com.hung.startline
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark

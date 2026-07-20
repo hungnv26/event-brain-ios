@@ -1,6 +1,6 @@
-# EventBrain — iOS app
+# Startline AI — iOS app
 
-Native SwiftUI client for the [EventBrain](#related-repos) server: motorsport
+Native SwiftUI client for the [Startline AI](#related-repos) server: motorsport
 event documents, searchable and answerable from your pocket at the track.
 
 <!-- screenshot goes here once the app store copy is taken -->
@@ -15,12 +15,12 @@ event documents, searchable and answerable from your pocket at the track.
   get an answer in the same language, sourced from the official PDFs
 - **Settings** — server address and a connection test
 
-Plus a native **Siri App Intent**: "Hey Siri, Ask EventBrain" works as soon as
+Plus a native **Siri App Intent**: "Hey Siri, Ask Startline" works as soon as
 the app is installed — no Shortcuts assembly.
 
 ## Setup
 
-The app is a thin client; it needs the EventBrain server running somewhere it
+The app is a thin client; it needs the Startline AI server running somewhere it
 can reach. The simplest arrangement is the server on a Mac with
 [Tailscale](https://tailscale.com) on both devices, which works anywhere
 without exposing anything to the public internet.
@@ -28,7 +28,7 @@ without exposing anything to the public internet.
 ```bash
 brew install xcodegen
 xcodegen generate
-open EventBrain.xcodeproj
+open Startline.xcodeproj
 ```
 
 Then in Xcode: *Signing & Capabilities* → tick **Automatically manage
@@ -51,8 +51,8 @@ iOS 17+, Xcode 15+. No third-party dependencies.
 
 | Repo | Role |
 |---|---|
-| **event-vault** | ingest pipeline + offline index search |
-| **event-brain-mcp** | MCP server, web app, voice API |
+| **startline-vault** | ingest pipeline + offline index search |
+| **startline-server** | MCP server, web app, voice API |
 
 ## License
 

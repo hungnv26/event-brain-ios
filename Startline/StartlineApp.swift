@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct EventBrainApp: App {
+struct StartlineApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()

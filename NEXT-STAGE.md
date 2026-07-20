@@ -1,4 +1,4 @@
-# EventBrain — build log & next-stage plan
+# Startline AI — build log & next-stage plan
 
 Status as of **2026-07-20**. This is the handoff note for picking the project
 back up: what's done, what's known-imperfect, and what to build next.
@@ -11,12 +11,12 @@ Three repos, all public under `hungnv26`, all working:
 
 | Repo | State |
 |---|---|
-| [event-vault](https://github.com/hungnv26/event-vault) | PDF ingest + offline FTS5 search. Pilot corpus (F1 AGP 2026, 732pp) ingested locally; a Go Kart demo event proves multi-discipline support. |
-| [event-brain-mcp](https://github.com/hungnv26/event-brain-mcp) | MCP server (9 tools) + web app + voice API + amendment diffs + ICS + vision captions, all on `:8095`. Runs as a launchd service. |
-| [event-brain-ios](https://github.com/hungnv26/event-brain-ios) | SwiftUI client — Events / Timeline / Ask (EN+VI) / Settings + Siri App Intent. **Builds and runs on a physical iPhone.** |
+| [startline-vault](https://github.com/hungnv26/startline-vault) | PDF ingest + offline FTS5 search. Pilot corpus (F1 AGP 2026, 732pp) ingested locally; a Go Kart demo event proves multi-discipline support. |
+| [startline-server](https://github.com/hungnv26/startline-server) | MCP server (9 tools) + web app + voice API + amendment diffs + ICS + vision captions, all on `:8095`. Runs as a launchd service. |
+| [startline-ios](https://github.com/hungnv26/startline-ios) | SwiftUI client — Events / Timeline / Ask (EN+VI) / Settings + Siri App Intent. **Builds and runs on a physical iPhone.** |
 
 **Backend deployment:** Option A — server on the Mac (launchd
-`com.hung.eventbrain-voice`), reached over Tailscale. Mac Tailscale IP is set
+`com.hung.startline`), reached over Tailscale. Mac Tailscale IP is set
 in the app's Settings tab (the repo default is now a placeholder,
 `http://your-server:8095`).
 
@@ -84,7 +84,7 @@ Show the current/next schedule entry all event day.
 
 ---
 
-## Backend follow-ups (event-brain-mcp)
+## Backend follow-ups (startline-server)
 
 - Return amendment `slug` in `/api/schedule` so clients don't regex the title
   (fixes limitation #5).
@@ -97,14 +97,14 @@ Show the current/next schedule entry all event day.
 ## Gotchas for whoever picks this up
 
 - **Don't move the directories.** `~/.claude.json` (MCP registration) and the
-  launchd plist reference absolute paths to `~/event-brain-mcp` and
-  `~/event-vault`.
-- **Never commit event documents.** `event-vault/.gitignore` excludes them for
+  launchd plist reference absolute paths to `~/startline-server` and
+  `~/startline-vault`.
+- **Never commit event documents.** `startline-vault/.gitignore` excludes them for
   a reason: they're accredited-officials material (copyright, real staff names,
   restricted-area maps). `events.example.json` is the public template.
-- **Xcode project is generated.** Edit sources under `EventBrain/`, then
+- **Xcode project is generated.** Edit sources under `Startline/`, then
   `xcodegen generate`. The `.xcodeproj` is gitignored.
 - **API key** is read from `ANTHROPIC_API_KEY`, then `EVENT_BRAIN_ENV_FILE`,
   then `~/collective-brain/.env.local`. Never in the repo.
 - Full chronological build history lives in the Brain note
-  `eventbrain-app-plan`.
+  the project build notes.

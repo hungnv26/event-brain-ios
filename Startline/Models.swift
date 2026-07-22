@@ -38,6 +38,42 @@ struct AskResponse: Codable {
     let engine: String?
 }
 
+struct DocFile: Codable, Identifiable, Hashable {
+    let path: String
+    let name: String
+    let filename: String
+    let ext: String
+    let category: String
+    let size: Int
+    var id: String { path }
+
+    var isImage: Bool { ["png", "jpg", "jpeg"].contains(ext.lowercased()) }
+
+    var sizeText: String {
+        let kb = Double(size) / 1024
+        return kb >= 1024 ? String(format: "%.1f MB", kb / 1024)
+                          : String(format: "%.0f KB", kb)
+    }
+}
+
+struct DocsResponse: Codable {
+    let event: String
+    let count: Int
+    let files: [DocFile]
+}
+
+struct FAQItem: Codable, Identifiable, Hashable {
+    let q: String
+    let a: String
+    var id: String { q }
+}
+
+struct FAQResponse: Codable {
+    let event: String
+    let generated: Bool
+    let items: [FAQItem]
+}
+
 enum Day: String, CaseIterable {
     case mon, tue, wed, thu, fri, sat, sun
 

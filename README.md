@@ -11,8 +11,10 @@ event documents, searchable and answerable from your pocket at the track.
 - **Timeline** — day chips, a schedule that dims what's past and highlights
   what's next, keyword filter, and an amendment banner that expands into a
   plain-language summary of what changed
-- **Ask** — put a question to the event documents in English or Vietnamese and
-  get an answer in the same language, sourced from the official PDFs
+- **Documents** — every source PDF and image for the event, grouped by folder
+  (Sportity-style), with a built-in PDF and image viewer and share sheet
+- **Ask** — a grounded FAQ of the questions marshals ask most, plus free-form
+  questions in English or Vietnamese, answered from the official PDFs
 - **Settings** — server address and a connection test
 
 Plus a native **Siri App Intent**: "Hey Siri, Ask Startline" works as soon as

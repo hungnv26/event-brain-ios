@@ -46,6 +46,24 @@ struct APIClient {
         return try await get("/ask", q, timeout: 90)
     }
 
+    static func docs(event: String) async throws -> DocsResponse {
+        try await get("/api/docs", ["event": event])
+    }
+
+    static func faq(event: String) async throws -> FAQResponse {
+        try await get("/api/faq", ["event": event])
+    }
+
+    /// URL for streaming one source document (PDF/image) from the server.
+    static func fileURL(event: String, path: String) -> URL? {
+        guard var comps = URLComponents(string: baseURL + "/api/file") else { return nil }
+        comps.queryItems = [
+            URLQueryItem(name: "event", value: event),
+            URLQueryItem(name: "path", value: path),
+        ]
+        return comps.url
+    }
+
     static func healthy() async -> Bool {
         struct Health: Decodable { let ok: Bool }
         let h: Health? = try? await get("/health", timeout: 5)

@@ -16,6 +16,8 @@ struct RootView: View {
         TabView {
             EventsView()
                 .tabItem { Label("Events", systemImage: "flag.checkered") }
+            DocsView()
+                .tabItem { Label("Documents", systemImage: "folder") }
             AskView()
                 .tabItem { Label("Ask", systemImage: "questionmark.bubble") }
             SettingsView()
